@@ -2,59 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Infinite Highway</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>Lumber Harvest</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="game" aria-label="Top-down highway racing game"></canvas>
+  <canvas id="game"></canvas>
 
-  <div id="lobby" class="panel">
-    <h1>INFINITE <span>HIGHWAY</span></h1>
-    <p class="subtitle">Choose your ride and hit the road</p>
+  <header id="hud">
+    <div class="brand"><div class="brandMark">LH</div><div><small>LUMBER</small><strong>HARVEST</strong></div></div>
+    <div class="topStats">
+      <div class="stat"><span class="statIcon woodIcon">▰</span><div><small>LOGS</small><strong id="logs">0</strong></div></div>
+      <div class="stat"><span class="coinIcon">$</span><div><small>COINS</small><strong id="coins">320</strong></div></div>
+      <div class="levelStat"><small>FORESTER LV.</small><strong id="level">1</strong><div class="xp"><i id="xpBar"></i></div></div>
+    </div>
+  </header>
 
-    <div class="lobby-grid">
-      <div class="preview-wrap">
-        <canvas id="preview" width="260" height="340"></canvas>
-      </div>
+  <aside id="mission">
+    <small>CURRENT JOB</small>
+    <strong id="missionText">Deliver 8 logs</strong>
+    <div class="missionTrack"><i id="missionBar"></i></div>
+  </aside>
 
-      <div class="customizer">
-        <label>Paint</label>
-        <div id="colors" class="colors"></div>
+  <div id="interact" class="hidden"><kbd>E</kbd><span id="interactText">CHOP</span></div>
 
-        <label for="model">Body style</label>
-        <select id="model">
-          <option value="sport">Sport</option>
-          <option value="classic">Classic</option>
-          <option value="muscle">Muscle</option>
-        </select>
-
-        <label for="speed">Handling</label>
-        <select id="speed">
-          <option value="260">Balanced</option>
-          <option value="300">Sport</option>
-          <option value="220">Cruiser</option>
-        </select>
-
-        <button id="play">START DRIVE</button>
-      </div>
+  <div id="shop" class="panel hidden">
+    <button class="close" id="closeShop">×</button>
+    <small>THE SAWMILL</small>
+    <h1>Upgrade Shed</h1>
+    <div class="shopGrid">
+      <button class="upgrade" data-upgrade="axe"><div class="upgradeIcon">🪓</div><div><strong>Steel Axe</strong><span>More damage</span></div><b id="axePrice">180 $</b></button>
+      <button class="upgrade" data-upgrade="speed"><div class="upgradeIcon">⚡</div><div><strong>Trail Boots</strong><span>Move faster</span></div><b id="speedPrice">150 $</b></button>
+      <button class="upgrade" data-upgrade="bag"><div class="upgradeIcon">▰</div><div><strong>Log Cart</strong><span>Carry more logs</span></div><b id="bagPrice">220 $</b></button>
     </div>
   </div>
 
-  <div id="hud" class="hidden">
-    <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-    <div class="stat"><small>WORLD</small><strong id="world">SNOW</strong></div>
-    <div class="stat"><small>SPEED</small><strong id="speedHud">180</strong></div>
-  </div>
+  <div id="toast"></div>
 
-  <div id="crash" class="panel hidden">
-    <h2>CRASHED</h2>
-    <p id="finalScore">Score: 0</p>
-    <button id="retry">TRY AGAIN</button>
-    <button id="garage" class="secondary">GARAGE</button>
+  <div id="mobileControls">
+    <div id="joystick"><i></i></div>
+    <button id="chopBtn">CHOP</button>
   </div>
-
-  <div id="controls">← / A &nbsp;&nbsp; STEER &nbsp;&nbsp; D / →</div>
 
   <script src="game.js"></script>
 </body>
