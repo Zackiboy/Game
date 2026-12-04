@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Highway</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Top-down highway racing game"></canvas>
+
+  <div id="lobby" class="panel">
+    <h1>INFINITE <span>HIGHWAY</span></h1>
+    <p class="subtitle">Choose your ride and hit the road</p>
+
+    <div class="lobby-grid">
+      <div class="preview-wrap">
+        <canvas id="preview" width="260" height="340"></canvas>
+      </div>
+
+      <div class="customizer">
+        <label>Paint</label>
+        <div id="colors" class="colors"></div>
+
+        <label for="model">Body style</label>
+        <select id="model">
+          <option value="sport">Sport</option>
+          <option value="classic">Classic</option>
+          <option value="muscle">Muscle</option>
+        </select>
+
+        <label for="speed">Handling</label>
+        <select id="speed">
+          <option value="260">Balanced</option>
+          <option value="300">Sport</option>
+          <option value="220">Cruiser</option>
+        </select>
+
+        <button id="play">START DRIVE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+    <div class="stat"><small>WORLD</small><strong id="world">SNOW</strong></div>
+    <div class="stat"><small>SPEED</small><strong id="speedHud">180</strong></div>
+  </div>
+
+  <div id="crash" class="panel hidden">
+    <h2>CRASHED</h2>
+    <p id="finalScore">Score: 0</p>
+    <button id="retry">TRY AGAIN</button>
+    <button id="garage" class="secondary">GARAGE</button>
+  </div>
+
+  <div id="controls">← / A &nbsp;&nbsp; STEER &nbsp;&nbsp; D / →</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
